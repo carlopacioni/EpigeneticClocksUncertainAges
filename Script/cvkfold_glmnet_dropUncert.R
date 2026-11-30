@@ -1,4 +1,4 @@
-cvKfold_glmnet_dropUncert <- function(k, kfold_sel, PCvar, trans,
+cvKfold_glmnet_dropUncert <- function(k, kfold_sel, PCvar, trans, maturity,
                                       glmnet_alpha, glmnet_lambda, p) {
   
   #### Prep data ####

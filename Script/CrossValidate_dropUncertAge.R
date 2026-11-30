@@ -24,6 +24,8 @@ cvKfold_dropUncertAge <- function(k, kfold_sel, PCvar, lambda1, p, trans,
   require(data.table)
   require(tidyverse)
   require(rsample)
+  require(MammalMethylClock)
+  source("./Script/Nimble_FUNs/LogLineraAgeInvTransformation.R")
   
   #### Prep data ####
   train <- analysis(kfold_sel$splits[[k]])
