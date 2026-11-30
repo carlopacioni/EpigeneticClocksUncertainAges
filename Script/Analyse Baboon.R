@@ -4,6 +4,8 @@ library(rsample)
 library(tidyverse)
 library(MammalMethylClock)
 source("./Script/Fit_epiClocks.R")
+source("./Script/Fit_dropUncert_epiClocks.R")
+
 
 #### Prelim data prep ####
 # using the R package subset of the data. >300 samples are available from Lu et al paper (data in 'mydata_GitHub.Rds')
@@ -94,15 +96,30 @@ ls_fit_informativeNarrow <- fit_clocks(nFolds, kfolds, ageTrans=TRUE, maturity=y
 save(list=c("kfolds", "ls_fit_informativeNarrow"), 
      file = file.path("./BaboonResultsInformativeNarrow", "list_informativeNarrow.rda"))
 
+#### drop uncertain age ####
+ls_fit_dropUncertain <- fit_dropUncertClocks(nFolds, kfolds, ageTrans=TRUE, maturity=ys$averagedMaturity.yrs[1], 
+                                             lnstd="narrow", glmnet_alpha=0.5, glmnet_lambda="1se",
+                                             qInterval = 4, cert=FALSE, HS=FALSE,
+                                             #niter_cert=c(250, 500), nburnin_cert=c(50, 200), # testing
+                                             #niter_uncert=c(100, 100), nburnin_uncert=c(50, 50), 
+                                             niter_cert=c(25000, 50000), nburnin_cert=c(5000, 20000),
+                                             niter_uncert=c(100000, 100000), nburnin_uncert=c(50000, 50000), 
+                                             propUncert=c(0.3, 0.4, 0.5), y_min="informative",
+                                             pathResults="./BaboonResultsdropUncertain", 
+                                             pathConvergence="./BaboonConvergencedropUncertain")
+save(list = c("kfolds", "ls_fit_dropUncertain"), 
+     file = file.path("./BaboonResultsdropUncertain", "list_dropUncert.rda"))
+
+
 #### Raw predictors ####
-ls_fitRandomRaw <- fit_clocks(nFolds, kfolds, ageTrans=TRUE, maturity=ys$averagedMaturity.yrs[1], 
-                           lnstd="wide", glmnet_alpha=0.5, glmnet_lambda="1se", PCR = FALSE,
-                           niter_cert=c(250, 50), nburnin_cert=c(50, 20), # testing
-                           niter_uncert=c(100, 100), nburnin_uncert=c(50, 50), 
-                           #niter_cert=c(25000, 50000), nburnin_cert=c(5000, 20000),
-                           #niter_uncert=c(100000, 100000), nburnin_uncert=c(50000, 50000), 
-                           propUncert=0.3, y_min="random", HS=FALSE,
-                           pathResults="./BaboonResultsRandomRaw", 
-                           pathConvergence="./BaboonConvergenceRandomRaw")
-save(list=c("kfolds", "ls_fitRandomRaw"), 
-     file = file.path("./BaboonResultsRandomRaw", "list_fitRandomRaw.rda"))
+# ls_fitRandomRaw <- fit_clocks(nFolds, kfolds, ageTrans=TRUE, maturity=ys$averagedMaturity.yrs[1], 
+#                            lnstd="wide", glmnet_alpha=0.5, glmnet_lambda="1se", PCR = FALSE,
+#                            niter_cert=c(250, 50), nburnin_cert=c(50, 20), # testing
+#                            niter_uncert=c(100, 100), nburnin_uncert=c(50, 50), 
+#                            #niter_cert=c(25000, 50000), nburnin_cert=c(5000, 20000),
+#                            #niter_uncert=c(100000, 100000), nburnin_uncert=c(50000, 50000), 
+#                            propUncert=0.3, y_min="random", HS=FALSE,
+#                            pathResults="./BaboonResultsRandomRaw", 
+#                            pathConvergence="./BaboonConvergenceRandomRaw")
+# save(list=c("kfolds", "ls_fitRandomRaw"), 
+#      file = file.path("./BaboonResultsRandomRaw", "list_fitRandomRaw.rda"))
