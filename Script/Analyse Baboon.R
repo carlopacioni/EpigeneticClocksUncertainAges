@@ -87,7 +87,7 @@ save(list=c("kfolds", "ls_fitRandomNarrow"),
 ls_fit_informativeNarrow <- fit_clocks(nFolds, kfolds, ageTrans=TRUE, 
                                maturity=ys$averagedMaturity.yrs[1], 
                                lnstd="narrow", glmnet_alpha=0.5, glmnet_lambda="1se",
-                               qInterval = 4, cert=TRUE, PCvar = 0.99999,
+                               qInterval = 4, cert=FALSE, PCvar = 0.99999,
                                #niter_cert=c(250, 500), nburnin_cert=c(50, 200), # testing
                                #niter_uncert=c(100, 100), nburnin_uncert=c(50, 50), 
                                niter_cert=c(25000, 50000), nburnin_cert=c(5000, 20000),
