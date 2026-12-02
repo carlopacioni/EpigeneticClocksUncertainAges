@@ -45,7 +45,7 @@ cvKfold_certAge <- function(k, kfold_sel, PCvar, lambda1,
     # Prep train data
     pca <- prcomp(train[, -(1:3)])
     prVar <- pca$sdev^2/sum(pca$sdev^2)
-    cutoff <- which(cumsum(prVar)>PCvar)[1]
+    cutoff <- which(cumsum(prVar)>=PCvar)[1]
     pcax <- pca$x[, seq_len(cutoff)]
     
     # Prep test data

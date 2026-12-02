@@ -9,6 +9,7 @@ cvKfold_glmnet <- function(k, kfold_sel, PCvar, glmnet_alpha, glmnet_lambda) {
   prVar <- pca$sdev^2/sum(pca$sdev^2)
   if(PCvar == 1) {
     pcax <- pca$x
+    cutoff <- ncol(pcax)
   } else {
     cutoff <- which(cumsum(prVar)>PCvar)[1]
     pcax <- pca$x[, seq_len(cutoff)]
