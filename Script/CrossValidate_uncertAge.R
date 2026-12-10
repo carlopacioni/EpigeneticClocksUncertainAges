@@ -242,7 +242,7 @@ cvKfold_uncertAge <- function(k, kfold_sel, p, probq, std,
   HS_LNPA_time <- system.time(
     CHS_LNPA_pcaSamples <- runMCMC(Cmcmc, niter=niter[2], nburnin=nburnin[2], nchains=nchains[2])
   )
-  message(paste("Ran HS_LNPA in", round(SSL_LNPA_time[3], 1), "secs"))
+  message(paste("Ran HS_LNPA in", round(HS_LNPA_time[3], 1), "secs"))
   res <- MCMCsummary(CHS_LNPA_pcaSamples)
   
   # max(res[grep("^beta", rownames(res)), "Rhat"])
