@@ -1,4 +1,4 @@
-install.packages(c('glmnet', 'WGCNA', 'tidyr', 'snakecase'))
+install.packages(c('glmnet', 'tidyr', 'snakecase', 'nimble', 'superpc'))
 
 if (!require("BiocManager", quietly = TRUE))
   install.packages("BiocManager")
