@@ -81,7 +81,7 @@ set.seed(13)
 kfolds <- rsample::vfold_cv(data=cbind(meta, subxs), v=nFolds, strata="AgeClass")
 
 #### informative Narrow ####
-ls_fit_informativeNarrow_sub <- fit_clocks(nFolds, kfolds, ageTrans=TRUE,
+ls_fit_informativeNarrow_subStrict <- fit_clocks(nFolds, kfolds, ageTrans=TRUE,
                                        maturity=ys$averagedMaturity.yrs[1], 
                                        lnstd="narrow", glmnet_alpha=0.5, glmnet_lambda="1se",
                                        qInterval = 4, cert=TRUE, PCvar = 0.99999,
@@ -90,38 +90,38 @@ ls_fit_informativeNarrow_sub <- fit_clocks(nFolds, kfolds, ageTrans=TRUE,
                                        niter_cert=c(50000, 60000), nburnin_cert=c(25000, 30000),
                                        niter_uncert=c(120000, 120000), nburnin_uncert=c(75000, 75000), 
                                        propUncert=c(0.3, 0.4, 0.5), y_min="informative",
-                                       pathResults="./BaboonResultsInformativeNarrow_subsetX", 
-                                       pathConvergence="./BaboonConvergenceInformativeNarrow_subsetX")
-save(list=c("kfolds", "ls_fit_informativeNarrow_sub"), 
-     file = file.path("./BaboonResultsInformativeNarrow_subsetX", "list_informativeNarrow.rda"))
+                                       pathResults="./BaboonResultsInformativeNarrow_subStrictsetX", 
+                                       pathConvergence="./BaboonConvergenceInformativeNarrow_subStrictsetX")
+save(list=c("kfolds", "ls_fit_informativeNarrow_subStrict"), 
+     file = file.path("./BaboonResultsInformativeNarrow_subStrictsetX", "list_informativeNarrow_subStrict.rda"))
 
 
 #### Raw predictors ####
-ls_fitInfoNarrow_subRaw <- fit_clocks(nFolds, kfolds, ageTrans=TRUE, 
+ls_fitInfoNarrow_subRawStrict <- fit_clocks(nFolds, kfolds, ageTrans=TRUE, 
                                 maturity=ys$averagedMaturity.yrs[1],
                            lnstd="narrow", glmnet_alpha=0.5, glmnet_lambda="1se", 
-                           PCR = FALSE,
+                           PCR = FALSE, qInterval = 4,
                            # niter_cert=c(250, 50), nburnin_cert=c(50, 20), # testing
                            # niter_uncert=c(100, 100), nburnin_uncert=c(50, 50),
                            niter_cert=c(50000, 60000), nburnin_cert=c(25000, 30000),
                            niter_uncert=c(120000, 120000), nburnin_uncert=c(75000, 75000),
                            propUncert=c(0.3, 0.4, 0.5), y_min="informative", HS=FALSE,
-                           pathResults="./BaboonResultsInfoNarrow_subRaw",
-                           pathConvergence="./BaboonConvergenceInfoNarrow_subRaw")
-save(list=c("kfolds", "ls_fitInfoNarrow_subRaw"),
-     file = file.path("./BaboonResultsInfoNarrow_subRaw", "list_fitInfoNarrow_subRaw.rda"))
+                           pathResults="./BaboonResultsInfoNarrow_subRawStrict",
+                           pathConvergence="./BaboonConvergenceInfoNarrow_subRawStrict")
+save(list=c("kfolds", "ls_fitInfoNarrow_subRawStrict"),
+     file = file.path("./BaboonResultsInfoNarrow_subRawStrict", "list_fitInfoNarrow_subRawStrict.rda"))
 
 # HS
-ls_fitInfoNarrow_subRaw_HS <- fit_clocks(nFolds, kfolds, ageTrans=TRUE, 
+ls_fitInfoNarrow_subRawStrict_HS <- fit_clocks(nFolds, kfolds, ageTrans=TRUE, 
                                       maturity=ys$averagedMaturity.yrs[1],
                                       lnstd="narrow", glmnet_alpha=0.5, glmnet_lambda="1se", 
-                                      PCR = FALSE,
+                                      PCR = FALSE, qInterval = 4,
                                       # niter_cert=c(250, 50), nburnin_cert=c(50, 20), # testing
                                       # niter_uncert=c(100, 100), nburnin_uncert=c(50, 50),
                                       niter_cert=c(50000, 60000), nburnin_cert=c(25000, 30000),
                                       niter_uncert=c(120000, 120000), nburnin_uncert=c(75000, 75000),
                                       propUncert=c(0.3, 0.4, 0.5), y_min="informative", SSL=FALSE,
-                                      pathResults="./BaboonResultsInfoNarrow_subRaw_HS",
-                                      pathConvergence="./BaboonConvergenceInfoNarrow_subRaw_HS")
-save(list=c("kfolds", "ls_fitInfoNarrow_subRaw_HS"),
-     file = file.path("./BaboonResultsInfoNarrow_subRaw_HS", "list_fitInfoNarrow_subRaw_HS.rda"))
+                                      pathResults="./BaboonResultsInfoNarrow_subRawStrict_HS",
+                                      pathConvergence="./BaboonConvergenceInfoNarrow_subRawStrict_HS")
+save(list=c("kfolds", "ls_fitInfoNarrow_subRawStrict_HS"),
+     file = file.path("./BaboonResultsInfoNarrow_subRawStrict_HS", "list_fitInfoNarrow_subRawStrict_HS.rda"))

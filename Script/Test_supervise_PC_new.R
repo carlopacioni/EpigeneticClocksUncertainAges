@@ -71,6 +71,7 @@ max5 <- arrayInd(order(spc_cv$scor, decreasing = TRUE)[1:5],
                  .dim = dim(spc_cv$scor))
 thresholds <- spc_cv$thresholds[unique(max5[, 2])]
 nPredic <- spc_cv$nonzero[unique(max5[, 2])]
+# Pick the threshold with the largest number of predictors (this should be the lowest correlation)
 best_threshold <- thresholds[which.max(nPredic)]
 predictorsInd <- which(abs(spc_fit$feature.scores)>=best_threshold)
 
@@ -99,7 +100,7 @@ save(list=c("kfolds", "ls_fit_informativeNarrow_sub"),
 ls_fitInfoNarrow_subRaw <- fit_clocks(nFolds, kfolds, ageTrans=TRUE, 
                                 maturity=ys$averagedMaturity.yrs[1],
                            lnstd="narrow", glmnet_alpha=0.5, glmnet_lambda="1se", 
-                           PCR = FALSE,
+                           PCR = FALSE, qInterval = 4,
                            # niter_cert=c(250, 50), nburnin_cert=c(50, 20), # testing
                            # niter_uncert=c(100, 100), nburnin_uncert=c(50, 50),
                            niter_cert=c(50000, 60000), nburnin_cert=c(25000, 30000),
@@ -114,7 +115,7 @@ save(list=c("kfolds", "ls_fitInfoNarrow_subRaw"),
 ls_fitInfoNarrow_subRaw_HS <- fit_clocks(nFolds, kfolds, ageTrans=TRUE, 
                                       maturity=ys$averagedMaturity.yrs[1],
                                       lnstd="narrow", glmnet_alpha=0.5, glmnet_lambda="1se", 
-                                      PCR = FALSE,
+                                      PCR = FALSE, qInterval = 4,
                                       # niter_cert=c(250, 50), nburnin_cert=c(50, 20), # testing
                                       # niter_uncert=c(100, 100), nburnin_uncert=c(50, 50),
                                       niter_cert=c(50000, 60000), nburnin_cert=c(25000, 30000),
